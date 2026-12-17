@@ -1,0 +1,14 @@
+{
+  "name": "beauty-contest",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Beauty Contest, a multiplayer guessing game (2016, updated 2026)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "deploy": "scripts/deploy.sh"
+  },
+  "dependencies": {
+    "socket.io": "4.8.4"
+  }
+}

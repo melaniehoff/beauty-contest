@@ -1,0 +1,27 @@
+# Runs the Beauty Contest server on the melaniehoff.com droplet.
+# scripts/deploy.sh installs this as /etc/systemd/system/beauty-contest.service
+# and fills in NODE_PATH.
+[Unit]
+Description=beauty-contest
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=beautycontest
+WorkingDirectory=/opt/beauty-contest
+Environment=PORT=4620
+Environment=HOST=127.0.0.1
+ExecStart=NODE_PATH server.js
+Restart=always
+RestartSec=3
+MemoryMax=150M
+
+# Keep it to its own folder: it only writes saved rounds in data/.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/beauty-contest/data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEAUTY CONTEST</title>
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Rubik" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="sweetalert.css">
+<script src="sweetalert.min.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+
+<style>
+:root {
+    --bg-color: #f6f990;
+    --txt-color: #cffce9;
+    --shad-color: #b067e9;
+    --you-color: #ff4cff;
+    --font: 'Rubik', sans-serif;
+    --gap: clamp(160px, 45vh, 400px);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0 14px;
+    font-family: var(--font);
+    color: var(--txt-color);
+    text-align: center;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100lvh;
+    background-image: url("nummberssmudge.jpg");
+    background-size: cover;
+    background-position: center top;
+}
+
+.card {
+    position: relative;
+    width: min(900px, 100%);
+    margin: 0 auto var(--gap);
+    padding: clamp(16px, 5vw, 50px);
+    border-radius: 4px;
+    background: var(--bg-color);
+    box-shadow: 0 0 70px #000;
+    text-shadow: 2px 2px 5px var(--shad-color);
+    scroll-margin-top: clamp(24px, 8vh, 80px);
+}
+
+.card[data-next] {
+    cursor: pointer;
+}
+
+.card[data-next]:hover {
+    box-shadow: 0 0 70px var(--shad-color);
+}
+
+#intro {
+    margin-top: clamp(40px, 8vh, 80px);
+    margin-bottom: clamp(120px, 30vh, 250px);
+}
+
+#intro:hover {
+    box-shadow: 0 0 70px #000;
+}
+
+#title {
+    font-size: clamp(2.3rem, 10vw, 4.2rem);
+    line-height: 1.1;
+    margin: 0 0 clamp(14px, 3vw, 28px);
+}
+
+#introDesc {
+    border-radius: 4px;
+    border: 2px solid black;
+    background-color: #ffffff;
+    font-size: clamp(1.1rem, 4.2vw, 1.8rem);
+    padding: clamp(12px, 3vw, 20px);
+    margin: clamp(0px, 1vw, 10px);
+    color: black;
+    text-shadow: none;
+}
+
+#wiki, #share {
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+#share {
+    font: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+#wiki:hover, #share:hover {
+    color: var(--txt-color);
+    text-shadow: 2px 2px 5px var(--shad-color);
+}
+
+#desc {
+    font-size: clamp(1.25rem, 5vw, 2.4rem);
+    padding: clamp(6px, 2vw, 20px);
+    margin: 0;
+}
+
+.example1 {
+    font-size: clamp(1.15rem, 4.8vw, 2.5rem);
+    padding-top: clamp(14px, 3vw, 30px);
+}
+
+.example1 p {
+    margin: 0;
+}
+
+.example1 h1 {
+    font-size: 150%;
+    margin: 0 0 0.5em;
+}
+
+.pink { color: #ff4cff; }
+.blue { color: #4ca6ff; }
+.green { color: #79ff4c; }
+.white { color: white; }
+
+.gameCenter {
+    margin: 60px auto var(--gap);
+    scroll-margin-top: clamp(24px, 8vh, 80px);
+}
+
+.field {
+    margin: 0 0 clamp(14px, 3vw, 22px);
+}
+
+input.form {
+    width: min(400px, 100%);
+    font-family: inherit;
+    font-size: clamp(1.4rem, 6vw, 2.1rem);
+    background-color: var(--bg-color);
+    color: var(--txt-color);
+    outline: none;
+    border: 2px solid #767676;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    -moz-appearance: textfield;
+    transition: width 0.4s ease-in-out;
+    box-shadow: 0 0 70px #000;
+    text-shadow: 2px 2px 5px var(--shad-color);
+}
+
+input.form:focus {
+    width: min(600px, 100%);
+}
+
+input.form::placeholder {
+    color: var(--txt-color);
+    opacity: 1;
+}
+
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.bigButton {
+    width: min(400px, 100%);
+    font-family: inherit;
+    font-size: clamp(1.3rem, 5.4vw, 1.7rem);
+    background-color: var(--txt-color);
+    color: #a9fdd8;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 10px;
+    margin: 30px auto;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    box-shadow: 0 0 40px #000;
+    text-shadow: 2px 3px 6px var(--shad-color);
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.bigButton:hover {
+    box-shadow: 0 0 70px var(--shad-color);
+}
+
+#start1:hover {
+    box-shadow: 0 0 70px red;
+    text-shadow: 2px 3px 6px red;
+}
+
+#p3 {
+    display: block;
+}
+
+#start1, #playAgain {
+    display: none;
+}
+
+.boxed {
+    display: none;
+    width: min(400px, 100%);
+    margin: 0 auto 20px;
+    padding: 0 12px 20px;
+    font-size: clamp(1.15rem, 4.6vw, 1.5rem);
+    border-radius: 4px;
+    color: var(--txt-color);
+    background: var(--bg-color);
+    overflow-wrap: anywhere;
+    text-shadow: 2px 2px 5px var(--shad-color);
+    box-shadow: 0 0 70px #000;
+}
+
+#players {
+    font-size: 150%;
+    margin: 0;
+    padding: 8px 0 7px;
+}
+
+#results {
+    display: none;
+    cursor: default;
+}
+
+#results .line {
+    overflow-wrap: anywhere;
+}
+
+#spread {
+    display: block;
+    width: 100%;
+    margin: 0.9em 0 0.3em;
+    text-shadow: none;
+}
+
+#spread text {
+    font-family: var(--font);
+    font-size: 14px;
+    fill: #000;
+}
+
+#key {
+    font-size: 14px;
+    color: #000;
+    text-shadow: none;
+    margin: 0 0 1.2em;
+}
+
+#key i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1.5px solid #000;
+    background: var(--you-color);
+    vertical-align: -1px;
+    margin-right: 5px;
+}
+
+a:link, a:visited {
+    color: inherit;
+}
+
+.sweet-alert {
+    font-family: var(--font);
+}
+
+@media (max-width: 540px) {
+    .sweet-alert {
+        width: auto;
+        left: 14px;
+        right: 14px;
+        margin-left: 0;
+    }
+    .sweet-alert h2 {
+        font-size: 24px;
+        line-height: 1.25;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="intro" data-next="main">
+    <p id="title">BEAUTY CONTEST</p>
+    <p id="introDesc">
+        The <a id="wiki" href="https://en.wikipedia.org/wiki/Keynesian_beauty_contest" target="_blank" rel="noopener">Beauty Contest</a> comes from John Maynard Keynes. In 1936 he compared investing to a newspaper contest where you win by picking the faces most other people pick. Economists later turned it into this number game. It studies the kind of thinking that drives the stock market, where everyone guesses what everyone else will guess.<br><br>Play with others in real time by sending them this url. <button type="button" id="share">Copy the url</button>
+    </p>
+</div>
+
+<div class="card" id="main" data-next="ex">
+    <p id="desc">Pick a number between 0 - 100.<br>The winner is whoever chooses a number that's closest to the half of the average.</p>
+</div>
+
+<div class="card example1" id="ex" data-next="game">
+    <h1>Example:</h1>
+    <p>
+        Lindsay guessed <span class="pink">10</span><br>
+        Catie guessed <span class="blue">20</span><br>
+        Leo guessed <span class="green">30</span><br><br>
+        TOTAL: &nbsp;&nbsp;<span class="pink">10</span> + <span class="blue">20</span> + <span class="green">30</span> = <span class="white">60</span><br>
+        AVERAGE: &nbsp;&nbsp;60/3 = <span class="white">20</span><br>
+        HALF OF AVERAGE: &nbsp;&nbsp;20/2 = <span class="white">10</span><br><br>
+        <b>LINDSAY WINS!</b>
+    </p>
+</div>
+
+<div class="gameCenter" id="game">
+    <div id="guessForm">
+        <p class="field"><input type="text" id="name" class="form" placeholder="Name:" maxlength="40" autocomplete="off" autocapitalize="words" enterkeyhint="next"></p>
+        <p class="field"><input type="number" id="guess" class="form" placeholder="Guess:" min="0" max="100" step="any" inputmode="decimal" enterkeyhint="send"></p>
+        <button type="button" class="bigButton" id="p3">GUESS</button>
+    </div>
+
+    <div class="boxed" id="theGuessers">
+        <h2 id="players">Current Players:</h2>
+        <div id="playerList"></div>
+    </div>
+
+    <button type="button" class="bigButton" id="start1">PLAY FOR ALL PLAYERS</button>
+    <button type="button" class="bigButton" id="playAgain">PLAY AGAIN</button>
+</div>
+
+<div class="card example1" id="results">
+    <h1>This round:</h1>
+    <div id="resultGuesses"></div>
+    <svg id="spread" role="img"></svg>
+    <p id="key"><i></i>your guess</p>
+    <div id="resultMath"></div>
+</div>
+
+<script>
+var $ = function (id) { return document.getElementById(id); };
+
+var store = {
+    get: function (key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+    },
+    set: function (key, value) {
+        try { localStorage.setItem(key, value); } catch (e) {}
+    }
+};
+
+function randomString(length, letters) {
+    var out = '';
+    for (var i = 0; i < length; i++) {
+        out += letters.charAt(Math.floor(Math.random() * letters.length));
+    }
+    return out;
+}
+
+var params = new URLSearchParams(location.search);
+var room = (params.get('room') || '').toLowerCase();
+if (!/^[a-z0-9-]{1,32}$/.test(room)) {
+    room = randomString(5, 'bcdfghjkmnpqrstvwxz');
+    history.replaceState(null, '', location.pathname + '?room=' + room);
+}
+
+var playerId = store.get('bc-player');
+if (!playerId) {
+    playerId = randomString(16, 'abcdefghijklmnopqrstuvwxyz0123456789');
+    store.set('bc-player', playerId);
+}
+
+$('name').value = store.get('bc-name') || '';
+
+var lastResult = null;
+var roundOver = false;
+var socket = io();
+
+socket.on('connect', function () {
+    socket.emit('join', { room: room, playerId: playerId, lastSeen: store.get('bc-seen') });
+});
+
+socket.on('room', function (state) {
+    showPlayers(state.players);
+    if (state.youGuessed && !roundOver) waitingView();
+});
+
+socket.on('players', function (players) {
+    if (!roundOver) showPlayers(players);
+});
+
+socket.on('result', showResult);
+
+function show(id, how) { $(id).style.display = how || 'block'; }
+function hide(id) { $(id).style.display = 'none'; }
+
+function showPlayers(players) {
+    var list = $('playerList');
+    list.textContent = '';
+    players.forEach(function (name) {
+        var line = document.createElement('div');
+        line.textContent = name;
+        list.appendChild(line);
+    });
+    if (players.length) show('theGuessers'); else hide('theGuessers');
+}
+
+function waitingView() {
+    hide('guessForm');
+    show('start1');
+}
+
+function sendguess() {
+    var name = $('name').value.replace(/\s+/g, ' ').trim();
+    var guess = parseFloat($('guess').value);
+    if (name && !isNaN(guess)) {
+        socket.emit('guess', guess, name);
+        store.set('bc-name', name);
+        $('guess').blur();
+        waitingView();
+    } else {
+        swal({
+            title: "FILL IN A NAME AND A GUESS",
+            imageUrl: "dollarface1.png",
+            confirmButtonColor: 'black'
+        });
+    }
+}
+
+function startgame() {
+    socket.emit('start');
+    hide('start1');
+}
+
+function num(n) {
+    return String(Math.round(n * 100) / 100);
+}
+
+function ordinal(n) {
+    var tens = n % 100;
+    if (tens >= 11 && tens <= 13) return n + 'th';
+    return n + (['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+}
+
+function joinNames(names) {
+    if (names.length < 3) return names.join(' & ');
+    return names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1];
+}
+
+function unique(list) {
+    return list.filter(function (item, i) { return list.indexOf(item) === i; });
+}
+
+function showResult(r) {
+    roundOver = true;
+    lastResult = r;
+    store.set('bc-seen', r.roundId);
+
+    hide('guessForm');
+    hide('start1');
+    hide('theGuessers');
+    show('playAgain');
+
+    var winners = r.entries.filter(function (e) { return e.rank === 1; });
+    var winnerNames = joinNames(winners.map(function (e) { return e.name; }));
+    var winnerGuesses = unique(winners.map(function (e) { return num(e.guess); })).join(' and ');
+    var best = r.rightAnswer.toFixed(1);
+    var me = r.you >= 0 ? r.entries[r.you] : null;
+    var title, text;
+
+    if (me && me.rank === 1) {
+        var others = winners.filter(function (e) { return e !== me; }).map(function (e) { return e.name; });
+        title = others.length ? 'YOU WON!\nTied with ' + joinNames(others) : 'YOU WON!';
+        text = 'You guessed ' + num(me.guess) + '. The best possible answer was ' + best;
+    } else {
+        title = (me ? 'YOU LOST!\n' : '') + winnerNames + ' WON!';
+        text = 'They guessed ' + winnerGuesses + '. The best possible answer was ' + best;
+        if (me) text += '. You guessed ' + num(me.guess) + ' and came ' + ordinal(me.rank) + ' of ' + r.entries.length;
+    }
+
+    drawResults(r);
+
+    swal({
+        title: title,
+        text: text,
+        imageUrl: "dollarface1.png",
+        confirmButtonColor: 'black'
+    }, function () {
+        $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+}
+
+function span(text, className) {
+    var el = document.createElement('span');
+    el.textContent = text;
+    if (className) el.className = className;
+    return el;
+}
+
+function line(parent, parts) {
+    var el = document.createElement('div');
+    el.className = 'line';
+    parts.forEach(function (part) {
+        el.appendChild(typeof part === 'string' ? document.createTextNode(part) : part);
+    });
+    parent.appendChild(el);
+    return el;
+}
+
+function drawResults(r) {
+    var guesses = $('resultGuesses');
+    var math = $('resultMath');
+    guesses.textContent = '';
+    math.textContent = '';
+
+    r.entries.forEach(function (e, i) {
+        var mine = i === r.you;
+        line(guesses, [
+            span(e.name, mine ? 'pink' : ''),
+            ' guessed ',
+            span(num(e.guess), mine ? 'pink' : 'white')
+        ]);
+    });
+
+    var n = r.entries.length;
+    var total = [];
+    if (n <= 5) {
+        r.entries.forEach(function (e, i) {
+            if (i) total.push(' + ');
+            total.push(span(num(e.guess), i === r.you ? 'pink' : ''));
+        });
+        total.push(' = ');
+    }
+    total.push(span(num(r.total), 'white'));
+
+    line(math, ['TOTAL:   '].concat(total));
+    line(math, ['AVERAGE:   ' + num(r.total) + '/' + n + ' = ', span(num(r.average), 'white')]);
+    line(math, ['HALF OF AVERAGE:   ' + num(r.average) + '/2 = ', span(num(r.rightAnswer), 'white')]);
+    math.appendChild(document.createElement('br'));
+
+    var winners = r.entries.filter(function (e) { return e.rank === 1; });
+    var wins = document.createElement('b');
+    wins.textContent = joinNames(winners.map(function (e) { return e.name.toUpperCase(); })) + (winners.length > 1 ? ' WIN!' : ' WINS!');
+    line(math, [wins]);
+
+    $('key').style.display = r.you >= 0 ? 'block' : 'none';
+    show('results');
+    drawSpread(r);
+}
+
+function svgEl(name, attrs, text) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', name);
+    Object.keys(attrs).forEach(function (key) { el.setAttribute(key, attrs[key]); });
+    if (text !== undefined) el.textContent = text;
+    return el;
+}
+
+function drawSpread(r) {
+    var svg = $('spread');
+    var width = svg.clientWidth || svg.parentNode.clientWidth;
+    if (!width) return;
+
+    var pad = 12;
+    var radius = 5;
+    var step = radius * 2 + 2;
+    var x = function (value) { return pad + (value / 100) * (width - pad * 2); };
+    var anchor = function (px) {
+        return px < width * 0.3 ? 'start' : px > width * 0.7 ? 'end' : 'middle';
+    };
+
+    var stacks = {};
+    var tallest = 1;
+    var dots = r.entries.map(function (e, i) {
+        var px = x(e.guess);
+        var bin = Math.round(px / step);
+        stacks[bin] = (stacks[bin] || 0) + 1;
+        if (stacks[bin] > tallest) tallest = stacks[bin];
+        return { entry: e, mine: i === r.you, px: px, level: stacks[bin] - 1 };
+    });
+
+    var top = 24;
+    var axisY = top + 10 + tallest * step;
+    var height = axisY + 44;
+
+    svg.textContent = '';
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    svg.setAttribute('height', height);
+    svg.setAttribute('aria-label', 'Every guess from 0 to 100. Average ' + num(r.average) + ', half of average ' + num(r.rightAnswer) + '.');
+
+    var targetX = x(r.rightAnswer);
+    var avgX = x(r.average);
+
+    svg.appendChild(svgEl('line', { x1: targetX, y1: top - 4, x2: targetX, y2: axisY, stroke: '#b067e9', 'stroke-width': 2 }));
+    svg.appendChild(svgEl('text', { x: targetX, y: 14, 'text-anchor': anchor(targetX) }, 'half of average ' + num(r.rightAnswer)));
+
+    svg.appendChild(svgEl('line', { x1: x(0), y1: axisY, x2: x(100), y2: axisY, stroke: '#000', 'stroke-width': 1.5 }));
+    svg.appendChild(svgEl('line', { x1: x(0), y1: axisY, x2: x(0), y2: axisY + 5, stroke: '#000', 'stroke-width': 1.5 }));
+    svg.appendChild(svgEl('line', { x1: x(100), y1: axisY, x2: x(100), y2: axisY + 5, stroke: '#000', 'stroke-width': 1.5 }));
+    svg.appendChild(svgEl('text', { x: x(0), y: axisY + 20, 'text-anchor': 'start' }, '0'));
+    svg.appendChild(svgEl('text', { x: x(100), y: axisY + 20, 'text-anchor': 'end' }, '100'));
+
+    svg.appendChild(svgEl('line', { x1: avgX, y1: axisY, x2: avgX, y2: axisY + 24, stroke: '#000', 'stroke-width': 1.5 }));
+    svg.appendChild(svgEl('text', { x: avgX, y: axisY + 39, 'text-anchor': anchor(avgX) }, 'average ' + num(r.average)));
+
+    dots.sort(function (a, b) { return (a.mine ? 1 : 0) - (b.mine ? 1 : 0); });
+    dots.forEach(function (d) {
+        var dot = svgEl('circle', {
+            cx: d.px,
+            cy: axisY - radius - 3 - d.level * step,
+            r: radius,
+            fill: d.mine ? '#ff4cff' : '#000',
+            stroke: d.mine ? '#000' : '#f6f990',
+            'stroke-width': 1.5
+        });
+        dot.appendChild(svgEl('title', {}, d.entry.name + ' guessed ' + num(d.entry.guess)));
+        svg.appendChild(dot);
+    });
+}
+
+$('p3').addEventListener('click', sendguess);
+$('start1').addEventListener('click', startgame);
+$('playAgain').addEventListener('click', function () { location.reload(); });
+
+$('name').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') $('guess').focus();
+});
+$('guess').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') sendguess();
+});
+
+$('share').addEventListener('click', function () {
+    var button = $('share');
+    var done = function () {
+        button.textContent = 'Copied!';
+        setTimeout(function () { button.textContent = 'Copy the url'; }, 2000);
+    };
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        navigator.share({ title: 'BEAUTY CONTEST', url: location.href }).catch(function () {});
+    } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(location.href).then(done, function () {});
+    }
+});
+
+Array.prototype.forEach.call(document.querySelectorAll('.card[data-next]'), function (card) {
+    card.addEventListener('click', function (e) {
+        if (e.target.closest('a, button, input')) return;
+        $(card.getAttribute('data-next')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
+
+var resizeTimer;
+window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+        if (lastResult) drawSpread(lastResult);
+    }, 150);
+});
+</script>
+</body>
+</html>
